@@ -18,7 +18,7 @@
     // ====== ACTIVE DATA (AWALNYA DARI LOCAL / CACHE, LALU DISINKRON KE GOOGLE SHEETS) ======
     const CACHE_KEY = "putaran_setan_live_cache_v1";
     let activeStore = typeof STORE_NAME !== "undefined" ? STORE_NAME : "PUTARAN SETAN";
-    let activeWa = typeof WA_NUMBER !== "undefined" ? WA_NUMBER : "6281234567890";
+    let activeWa = typeof WA_NUMBER !== "undefined" ? WA_NUMBER : "6285694619294";
     let activeDropConfig =
       typeof DROP_CONFIG !== "undefined"
         ? { ...DROP_CONFIG }
@@ -65,7 +65,7 @@
     }
 
     function buildWaUrl(text) {
-      const cleanWa = String(activeWa || "").replace(/[^\d]/g, "") || "6281234567890";
+      const cleanWa = String(activeWa || "").replace(/[^\d]/g, "") || "6285694619294";
       return `https://wa.me/${cleanWa}?text=${encodeURIComponent(text)}`;
     }
 
