@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PUTARAN SETAN — Curated American Vintage &amp; Thrift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="ticker">
+    Weekly Drop <span class="dot">&bull;</span> AI Fit Finder Ready <span class="dot">&bull;</span> 1-of-1 Curated Vintage <span class="dot">&bull;</span> Dispatch Gresik &amp; Surabaya
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#ai-fit">AI Fit</a>
+        <a href="#shop">Shop</a>
+        <a href="#sizing">Sizing</a>
+      </nav>
+
+      <a href="#" class="brand">
+        <span class="brand-name">Putaran Setan</span>
+        <span class="brand-sub">Est. 2026 &middot; American Thrift</span>
+      </a>
+
+      <div class="header-actions">
+        <a href="#ai-fit" class="ai-nav-pill">AI Fit</a>
+        <button class="wish-nav-btn" id="openWishlistBtn" type="button" aria-label="Buka wishlist">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="wish-label">Saved</span>
+          <span id="wishlistCount">(0)</span>
+        </button>
+        <button class="bag-btn" id="openBagBtn" type="button">
+          <span>Bag</span>
+          <span id="bagCount">(0)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Countdown Weekly Drop Bar -->
+  <section class="drop-bar" id="countdownBar" aria-label="Hitung mundur drop berikutnya">
+    <div class="container drop-bar-inner">
+      <div class="drop-info">
+        <span class="drop-live-pill">
+          <span class="drop-dot"></span>
+          <span id="dropTitle">ISSUE 05 / WEEKLY DROP</span>
+        </span>
+        <span class="drop-sub" id="dropSubtitle">Workwear &amp; Heavy Fleece Selection — Jumat 20.00 WIB</span>
+      </div>
+
+      <div class="drop-timer" id="dropTimer" aria-live="off">
+        <div class="time-box">
+          <span class="time-num" id="cdDays">00</span>
+          <span class="time-unit">Hari</span>
+        </div>
+        <span class="time-sep">:</span>
+        <div class="time-box">
+          <span class="time-num" id="cdHours">00</span>
+          <span class="time-unit">Jam</span>
+        </div>
+        <span class="time-sep">:</span>
+        <div class="time-box">
+          <span class="time-num" id="cdMins">00</span>
+          <span class="time-unit">Mnt</span>
+        </div>
+        <span class="time-sep">:</span>
+        <div class="time-box">
+          <span class="time-num" id="cdSecs">00</span>
+          <span class="time-unit">Dtk</span>
+        </div>
+      </div>
+
+      <button class="drop-action-btn" id="dropActionBtn" type="button">
+        Sneak Peek &darr;
+      </button>
+    </div>
+  </section>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div>
+          <p class="eyebrow">Issue 04 / Autumn–Winter Rack</p>
+          <h1 class="hero-title">
+            Worn In.<br />
+            <span class="accent">Built To Last.</span>
+          </h1>
+          <p class="hero-desc">
+            Kurasi pakaian vintage bergaya Amerika: workwear, collegiate fleece, denim 501, dan single-stitch tee. Setiap potongan cuma satu stok, sudah diinspeksi detail minusnya, dan diukur akurat dalam sentimeter.
+          </p>
+          <div class="hero-cta">
+            <a href="#ai-fit" class="btn btn-navy">Cek Size Pakai AI &rarr;</a>
+            <a href="#shop" class="btn btn-outline">Lihat Semua Stok</a>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">1 OF 1</div>
+            <div class="stat-label">Unique Stock</div>
+          </div>
+          <div>
+            <div class="stat-num">CM FIT</div>
+            <div class="stat-label">AI Body Match</div>
+          </div>
+          <div>
+            <div class="stat-num">DEFECT LOG</div>
+            <div class="stat-label">Honest Check</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-feature">
+        <div class="feature-card" id="heroFeatureCard" role="button" tabindex="0">
+          <div class="feature-top">
+            <span id="heroLot">LOT #001 &middot; 90S USA</span>
+            <span class="pill-red">Weekly Grail</span>
+          </div>
+          <div class="feature-visual" id="heroVisual"></div>
+          <div class="feature-meta">
+            <div>
+              <div class="feature-title" id="heroTitle">Carhartt Detroit J01</div>
+              <div class="feature-sub" id="heroSub">Size L &middot; 62 &times; 67 cm &middot; Cond 9/10</div>
+            </div>
+            <div class="feature-price" id="heroPrice">Rp 850.000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Size & Fit Recommender -->
+  <section class="ai-section" id="ai-fit">
+    <div class="container">
+      <div class="ai-box">
+        <div class="ai-box-head">
+          <div class="ai-badge">
+            <span class="ai-pulse"></span>
+            <span>Putaran Setan &middot; AI Fit Engine v1.0</span>
+          </div>
+          <span class="ai-head-note">Estimasi antropometri &rarr; Cocokkan stok ready 1-of-1</span>
+        </div>
+
+        <div class="ai-body">
+          <div class="ai-intro">
+            <div>
+              <h2 class="ai-title">Cari Barang Ready Yang Pas Di Badanmu</h2>
+              <p class="ai-desc">
+                Masukkan tinggi dan berat badanmu. AI akan menghitung estimasi lebar dada (P2P), panjang baju, dan lingkar pinggangmu, lalu merekomendasikan stok yang paling presisi.
+              </p>
+            </div>
+          </div>
+
+          <form class="ai-form" id="aiFitForm">
+            <div class="field">
+              <label for="userHeight">Tinggi Badan</label>
+              <div class="input-wrap">
+                <input
+                  type="number"
+                  id="userHeight"
+                  class="ai-input"
+                  min="135"
+                  max="215"
+                  placeholder="172"
+                  required
+                />
+                <span class="unit-tag">CM</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="userWeight">Berat Badan</label>
+              <div class="input-wrap">
+                <input
+                  type="number"
+                  id="userWeight"
+                  class="ai-input"
+                  min="35"
+                  max="160"
+                  placeholder="65"
+                  required
+                />
+                <span class="unit-tag">KG</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fitPreference">Gaya Potongan</label>
+              <select id="fitPreference" class="ai-select">
+                <option value="boxy" selected>Boxy / Relaxed (Khas US)</option>
+                <option value="regular">Pas / True To Size</option>
+                <option value="oversized">Oversized / Longgar</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="aiCategory">Kategori Dicari</label>
+              <select id="aiCategory" class="ai-select">
+                <option value="all" selected>Semua Item Ready</option>
+                <option value="outerwear">Outerwear / Jaket</option>
+                <option value="tops">Atasan / Tee &amp; Crewneck</option>
+                <option value="bottoms">Bawahan / Celana</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-navy ai-submit-btn">
+              Rekomendasikan &rarr;
+            </button>
+          </form>
+
+          <!-- Output Rekomendasi AI -->
+          <div class="ai-results" id="aiResults">
+            <div class="profile-bar">
+              <div class="profile-metrics" id="aiProfileSummary"></div>
+              <button type="button" class="reset-ai-btn" id="resetAiBtn">Reset Profil</button>
+            </div>
+            <div class="rec-grid" id="aiRecGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <section class="catalog-section" id="shop">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="catalogHeading">Latest Drop</h2>
+        </div>
+        <p class="section-count" id="resultCount">Menampilkan 0 item</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="tablist" aria-label="Filter kategori">
+          <button class="filter-btn active" data-cat="all" type="button">All Ready</button>
+          <button class="filter-btn" data-cat="outerwear" type="button">Outerwear</button>
+          <button class="filter-btn" data-cat="tops" type="button">Tops</button>
+          <button class="filter-btn" data-cat="bottoms" type="button">Bottoms</button>
+          <button class="filter-btn filter-btn-sold" data-cat="sold" type="button">
+            Archive Sold <span id="soldTabCount">(0)</span>
+          </button>
+        </div>
+
+        <div class="tools-right">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Cari brand, item, size..."
+            aria-label="Cari produk"
+          />
+          <select id="sortSelect" class="sort-select" aria-label="Urutkan produk">
+            <option value="featured">Urutkan: Terbaru</option>
+            <option value="fit" id="sortFitOption" disabled>Urutkan: Paling Pas (AI)</option>
+            <option value="low">Harga: Terendah</option>
+            <option value="high">Harga: Tertinggi</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- Values Strip -->
+  <section class="values-section" id="values">
+    <div class="container values-grid">
+      <div class="value-box">
+        <div class="value-num">01 / CURATED</div>
+        <h3 class="value-title">No Random Fillers</h3>
+        <p class="value-text">
+          Setiap rak dipilih satuan—fokus ke siluet klasik Amerika seperti boxy canvas jacket, wool varsity, reverse weave, dan straight denim.
+        </p>
+      </div>
+      <div class="value-box">
+        <div class="value-num">02 / TRANSPARENT</div>
+        <h3 class="value-title">Honest Defect Log</h3>
+        <p class="value-text">
+          Semua barang difoto multi-sudut, diukur flat-lay (lebar dada &times; panjang), dan setiap minus sekecil apa pun dicatat terbuka sebelum checkout.
+        </p>
+      </div>
+      <div class="value-box">
+        <div class="value-num">03 / READY TO WEAR</div>
+        <h3 class="value-title">Washed &amp; Steamed</h3>
+        <p class="value-text">
+          Seluruh pakaian sudah melalui cuci dalam dan steam sebelum dikirim dari Gresik &amp; Surabaya ke seluruh Indonesia.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sizing Guide -->
+  <section class="sizing-section" id="sizing">
+    <div class="container sizing-grid">
+      <div>
+        <p class="eyebrow">Fit Reference</p>
+        <h2 class="section-title sizing-title">Panduan Ukuran US Vintage</h2>
+        <p class="sizing-desc">
+          Pakaian Amerika 90an umumnya punya potongan lebih lebar dan sedikit cropped dibanding ukuran lokal Asia. Gunakan fitur <strong>AI Fit</strong> di atas atau bandingkan kolom <strong>Lebar Dada (P2P)</strong> dengan bajumu di rumah.
+        </p>
+      </div>
+
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>Size Label</th>
+            <th>Lebar Dada (cm)</th>
+            <th>Panjang (cm)</th>
+            <th>Fit Profile</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>M (US)</td>
+            <td>55 &ndash; 58</td>
+            <td>64 &ndash; 67</td>
+            <td>Relaxed / Setara L Lokal</td>
+          </tr>
+          <tr>
+            <td>L (US)</td>
+            <td>59 &ndash; 63</td>
+            <td>67 &ndash; 70</td>
+            <td>Boxy / Setara XL Lokal</td>
+          </tr>
+          <tr>
+            <td>XL (US)</td>
+            <td>64 &ndash; 68</td>
+            <td>70 &ndash; 73</td>
+            <td>Oversized Classic</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">Putaran Setan</div>
+          <p class="footer-note">
+            Toko thrift independen dengan kurasi Americana, workwear, dan streetwear klasik. Berbasis di Gresik &amp; Surabaya, kirim ke seluruh Indonesia.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="#ai-fit">AI Fit Finder</a></li>
+            <li><a href="#shop">Latest Drop</a></li>
+            <li><a href="#sizing">Sizing Guide</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Contact &amp; Dispatch</div>
+          <ul class="footer-links">
+            <li>Gresik &amp; Surabaya, East Java</li>
+            <li><a href="https://instagram.com/putaransetan.thrift" target="_blank" rel="noopener">IG: @putaransetan.thrift</a></li>
+            <li><a href="#" id="footerWaLink" target="_blank" rel="noopener">WhatsApp Order &rarr;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Putaran Setan</span>
+        <span>All Sales Final &middot; Check Measurements &amp; Defect Log Before Order</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Product Detail Modal (Multi-Foto + Zoom + Defect Log) -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="closeModalBtn" type="button" aria-label="Tutup">&times;</button>
+    <div class="modal-grid">
+      <div class="modal-gallery">
+        <div class="modal-media-stage" id="modalMediaStage" title="Klik untuk zoom">
+          <div class="modal-media-inner" id="modalMedia"></div>
+          <div class="sold-stamp-overlay" id="modalSoldStamp">SOLD OUT</div>
+          <button class="gallery-nav prev" id="modalPrevBtn" type="button" aria-label="Foto sebelumnya">&lsaquo;</button>
+          <button class="gallery-nav next" id="modalNextBtn" type="button" aria-label="Foto berikutnya">&rsaquo;</button>
+          <span class="gallery-counter" id="modalImgCount">1 / 3</span>
+          <span class="gallery-zoom-hint">Klik untuk Zoom</span>
+        </div>
+        <div class="modal-thumbs" id="modalThumbs"></div>
+      </div>
+
+      <div class="modal-info">
+        <div class="modal-top-line">
+          <div class="eyebrow modal-brand" id="modalBrand">CARHARTT &middot; 90S</div>
+          <span class="status-pill" id="modalStatusBadge">READY</span>
+        </div>
+        <h3 class="modal-title" id="modalTitle">Nama Produk</h3>
+        <div class="modal-price" id="modalPrice">Rp 0</div>
+        <div class="modal-ai-note" id="modalAiNote"></div>
+
+        <!-- Defect Log Box -->
+        <div class="defect-box" id="modalDefectBox">
+          <div class="defect-head">
+            <span class="defect-title">Defect Log / Catatan Kondisi</span>
+            <span class="defect-pill" id="modalDefectLevel">Mulus</span>
+          </div>
+          <ul class="defect-list" id="modalDefectList"></ul>
+        </div>
+
+        <div class="spec-list" id="modalSpecs"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+
+        <div class="modal-actions">
+          <div class="modal-primary-row">
+            <button class="btn btn-primary" id="modalAddBtn" type="button">Add To Bag</button>
+            <button class="btn btn-outline modal-wish-btn" id="modalWishlistBtn" type="button" aria-label="Simpan ke wishlist">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span id="modalWishLabel">Simpan</span>
+            </button>
+          </div>
+          <a class="btn btn-outline" id="modalWaBtn" href="#" target="_blank" rel="noopener">Tanya / Order Via WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <aside class="drawer" id="wishlistDrawer" aria-label="Wishlist incaran">
+    <div class="drawer-head">
+      <div class="drawer-title">Saved Items</div>
+      <button class="icon-btn" id="closeWishlistBtn" type="button">Tutup &times;</button>
+    </div>
+
+    <div class="drawer-items" id="wishlistItems"></div>
+
+    <div class="drawer-foot">
+      <button class="btn btn-navy" id="moveWishlistBtn" type="button">Pindahkan Item Ready Ke Bag &rarr;</button>
+      <button class="remove-all-btn" id="clearWishlistBtn" type="button">Kosongkan Saved Items</button>
+    </div>
+  </aside>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-label="Keranjang belanja">
+    <div class="drawer-head">
+      <div class="drawer-title">Your Bag</div>
+      <button class="icon-btn" id="closeBagBtn" type="button">Tutup &times;</button>
+    </div>
+
+    <div class="drawer-items" id="cartItems"></div>
+
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span>SUBTOTAL</span>
+        <span id="cartSubtotal">Rp 0</span>
+      </div>
+      <button class="btn btn-primary" id="checkoutBtn" type="button">Checkout Via WhatsApp &rarr;</button>
+      <div class="drawer-hint">Semua item 1-of-1. Pesanan dikunci setelah konfirmasi chat.</div>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Urutan wajib: products.js dulu, baru script.js -->
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
