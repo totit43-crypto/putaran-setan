@@ -1,7 +1,7 @@
 // ====== KONFIGURASI TOKO (UBAH DI SINI) ======// ====== URL API GOOGLE SHEETS (TEMPEL LINK /exec DI SINI) ======
 const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbzq5hEbsQ-vy8eDCXmvrySZzA2hDI9mY15QVzEpmnH6MBiebzwg2VK_ai57z2MCXlAk/exec";
 const STORE_NAME = "PUTARAN SETAN";
-const WA_NUMBER = "6281234567890"; // Format 628xxx tanpa tanda + atau spasi
+const WA_NUMBER = "6285694619294"; // Format 628xxx tanpa tanda + atau spasi
 
 // ====== KONFIGURASI COUNTDOWN WEEKLY DROP ======
 // Zona WIB = +07:00. Jika targetISO sudah lewat & autoNextFriday: true,
